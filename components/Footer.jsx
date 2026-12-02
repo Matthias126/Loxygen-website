@@ -14,7 +14,6 @@ const FOOTER_COLUMNS = [
       ["/breakbulk-training", "Breakbulk training"],
       ["/bess-logistics-training", "BESS logistics training"],
       ["/young-forwarders-benelux", "Young Forwarders Benelux"],
-      ["/north-africa-learning-trip-2026", "North Africa Learning Trip 2026"],
       ["/sustainable-forwarding", "Sustainability Award"],
     ],
   },
