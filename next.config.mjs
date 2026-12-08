@@ -1,6 +1,13 @@
+import { fileURLToPath } from "node:url";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // Pin the workspace root to this folder. A stray package-lock.json in the
+  // user's home folder otherwise makes Turbopack treat the whole home folder
+  // as the project, and the dev server runs out of memory.
+  turbopack: {
+    root: fileURLToPath(new URL(".", import.meta.url)),
+  },
   reactStrictMode: true,
   images: {
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co" }],

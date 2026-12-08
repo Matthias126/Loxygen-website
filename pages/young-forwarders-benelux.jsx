@@ -1,65 +1,252 @@
 import Head from "next/head";
 import Image from "next/image";
-import Link from "next/link";
 import { SITE_URL, SITE_NAME } from "@/lib/seo";
 import { buildYoungForwardersJsonLd } from "@/lib/structuredData";
 import { isStaticPageActive } from "@/lib/staticPages";
 import CheckIcon from "@/components/CheckIcon";
+import CountUp from "@/components/CountUp";
+import PlaceholderImage from "@/components/PlaceholderImage";
 
 const TITLE = "Young Forwarders Benelux: European Ports Immersion Week | Loxygen Academy";
 const DESCRIPTION =
-  "A 6-day European Ports Immersion Week for freight forwarders aged 22–35, in Antwerp, Rotterdam and the logistics hubs behind them. Next edition: May 2027.";
+  "Port Immersion Week for young forwarders aged 22–35 from CrossTrades, SeaBlue Project Logistics Network and Flyte member companies. Antwerp (Belgium) and Rotterdam (the Netherlands), 17–21 May 2027. Max 20 participants.";
 
-const STATS = [
-  { value: "May 2027", label: "next edition" },
-  { value: "6 days", label: "on the ground" },
+const REGISTRATION_URL =
+  "https://elemental-bridge-2ed.notion.site/42fee1d5389e8120aec9f3ed5c68b472?pvs=105";
+const CONTACT_EMAIL = "geert@loxygen.world";
+
+const KEY_FACTS = [
+  { value: "17–21 May", label: "Monday to Friday 2027 · 5 days on the ground" },
   { value: "22–35", label: "age range" },
+  { value: "Max 20", label: "participants" },
+  { value: "Members", label: "only" },
 ];
 
+const EDITION_1_STATS = [
+  { value: "19", label: "young forwarders" },
+  { value: "13", label: "countries" },
+  { value: "5/5", label: "average rating" },
+  { value: "86", label: "Net Promoter Score" },
+];
+
+// Stops without a photo yet show a placeholder until Geert sends one.
 const STOPS = [
   {
-    title: "Port of Antwerp-Bruges",
-    description: "A Port House visit for insights on European ports' future and the freight forwarder's role in it.",
-    image: "/images/yfb_port.webp",
-  },
-  {
-    title: "NIKE Logistics Center",
-    description: "A large-scale distribution centre in Laakdal shipping apparel across EMEA.",
-    image: "/images/yfb_nike.webp",
-  },
-  {
-    title: "Breakbulk Terminal",
-    description: "Vessel operations and oversized goods, seen firsthand at the Port of Antwerp-Bruges.",
+    title: "AProjects",
+    location: "Port of Antwerp-Bruges, Belgium",
+    description: "Project cargo and breakbulk.",
     image: "/images/yfb_breakbulk.webp",
   },
   {
-    title: "Car Logistics",
-    description: "The largest covered parking facility in the Benelux.",
-    image: "/images/yfb_car_logistics.webp",
+    title: "Gosselin Logistics",
+    location: "Antwerp, Genk or Wielsbeke, Belgium",
+    description: "Inland terminal and container stuffing.",
+    image: null,
   },
   {
-    title: "Port of Rotterdam",
-    description: "An energy hub with automated container terminals and rail connections.",
-    image: "/images/yfb_port_rotterdam.webp",
+    title: "NIKE European Logistics Campus",
+    location: "Laakdal, Belgium",
+    description: "European logistics campus, with an introduction and a warehouse visit.",
+    image: "/images/yfb_nike.webp",
   },
   {
-    title: "Warehousing & Inland Terminals",
-    description: "Storage facilities and sustainable transport via rail and barge.",
+    title: "Maastricht Aachen Airport",
+    location: "The Netherlands",
+    description: "Air cargo, with LV Logistics Netherlands.",
+    image: "/images/yfb_airfreight.webp",
+  },
+  {
+    title: "Steder / Neele-Vat",
+    location: "Rotterdam, the Netherlands",
+    description: "A large-scale EU distribution centre and project forwarding.",
     image: "/images/yfb_warehousing.webp",
   },
   {
-    title: "Airfreight",
-    description: "Cargo handling facilities and air shipping expertise.",
-    image: "/images/yfb_airfreight.webp",
+    title: "The Beacon",
+    location: "Antwerp, Belgium",
+    description:
+      "The home of PortTech in Antwerp. An innovation hub for AI, industry and robotics; port security and resilience; logistics and supply chain tech; smart port operations; and maritime technology.",
+    image: null,
+  },
+  {
+    title: "Maasvlakte 2",
+    location: "Rotterdam, the Netherlands",
+    description: "The (semi-)automated container terminals, breakbulk and offshore terminals.",
+    image: "/images/yfb_port_rotterdam.webp",
   },
 ];
 
-const BENEFITS = [
-  "Meet industry agents, port authorities and exporters",
-  "Build strategic connections across the network",
-  "Learn sales skills for international corporations",
-  "Network with the next generation of freight forwarders",
+const REASONS = [
+  {
+    icon: "book",
+    title: "Learn on site.",
+    text: "Build your knowledge of airfreight, seafreight, ro-ro, project cargo, intermodal, logistics, digital and sustainability.",
+  },
+  {
+    icon: "users",
+    title: "Build your network for the next 10 years.",
+    text: "Meet the agents in Antwerp, Belgium and Rotterdam, the Netherlands, and young forwarders from member companies worldwide.",
+  },
+  {
+    icon: "globe",
+    title: "Discover the cities and new cultures.",
+    text: "Time to visit Antwerp and Rotterdam, in a group from many countries.",
+  },
+  {
+    icon: "briefcase",
+    title: "Stay on top of your work.",
+    text: "Time for emails and calls is scheduled every day.",
+  },
 ];
+
+const DAYS = [
+  {
+    weekday: "Monday",
+    date: "17 May",
+    place: "Antwerp, Belgium",
+    activities: ["Arrival in Antwerp", "Afternoon city visit", "Welcome dinner"],
+  },
+  {
+    weekday: "Tuesday – Wednesday",
+    date: "18 – 19 May",
+    place: "Antwerp",
+    activities: ["Antwerp programme"],
+  },
+  {
+    weekday: "Thursday",
+    date: "20 May",
+    place: "Antwerp → Rotterdam, the Netherlands",
+    activities: ["Antwerp programme in the morning", "By coach to Rotterdam"],
+  },
+  {
+    weekday: "Friday",
+    date: "21 May",
+    place: "Rotterdam",
+    activities: ["Rotterdam programme", "Ends around 3 pm"],
+  },
+];
+
+const INCLUDED = [
+  "Hotel nights in 3-star city-centre hotels, with breakfast",
+  "Coach transport during the week, including the optional return from Rotterdam to Antwerp on Friday",
+  "All company visits",
+  "Group dinners",
+];
+
+const ARRIVAL = [
+  { icon: "train", text: "By train to Antwerp Central Station" },
+  { icon: "car", text: "By car" },
+  { icon: "plane", text: "By plane via Brussels Airport" },
+];
+
+const DEPARTURE = [
+  { icon: "train", text: "By train" },
+  { icon: "car", text: "By car" },
+  { icon: "plane", text: "By plane from Amsterdam Airport Schiphol or Rotterdam The Hague Airport" },
+  { icon: "bus", text: "Or by coach back to Antwerp (included)" },
+];
+
+// Line icons drawn from Lucide (ISC licence), inlined so the page needs no icon package.
+const ICON_PATHS = {
+  book: (
+    <>
+      <path d="M12 7v14" />
+      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+    </>
+  ),
+  users: (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
+    </>
+  ),
+  briefcase: (
+    <>
+      <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+      <rect width="20" height="14" x="2" y="6" rx="2" />
+    </>
+  ),
+  train: (
+    <>
+      <path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" />
+      <path d="m9 15-1-1" />
+      <path d="m15 15 1-1" />
+      <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" />
+      <path d="m8 19-2 3" />
+      <path d="m16 19 2 3" />
+    </>
+  ),
+  car: (
+    <>
+      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+      <circle cx="7" cy="17" r="2" />
+      <path d="M9 17h6" />
+      <circle cx="17" cy="17" r="2" />
+    </>
+  ),
+  plane: (
+    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+  ),
+  bus: (
+    <>
+      <path d="M8 6v6" />
+      <path d="M15 6v6" />
+      <path d="M2 12h19.6" />
+      <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+      <circle cx="7" cy="18" r="2" />
+      <path d="M9 18h5" />
+      <circle cx="16" cy="18" r="2" />
+    </>
+  ),
+  passport: (
+    <>
+      <path d="M16 10h2" />
+      <path d="M16 14h2" />
+      <path d="M6.17 15a3 3 0 0 1 5.66 0" />
+      <circle cx="9" cy="11" r="2" />
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+    </>
+  ),
+};
+
+function LineIcon({ name, className = "h-6 w-6" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`flex-none text-brand-navy ${className}`}
+    >
+      {ICON_PATHS[name]}
+    </svg>
+  );
+}
+
+function TravelList({ items }) {
+  return (
+    <ul className="mt-6 space-y-4">
+      {items.map((item) => (
+        <li key={item.text} className="flex items-start gap-3">
+          <LineIcon name={item.icon} />
+          <span className="text-base leading-7 text-slate-600">{item.text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function YoungForwardersBenelux() {
   const jsonLd = buildYoungForwardersJsonLd();
@@ -99,18 +286,19 @@ export default function YoungForwardersBenelux() {
                 <span className="italic text-brand-accent">unstoppable.</span>
               </h1>
               <p className="mt-5 text-lg leading-8 text-slate-600">
-                A European Ports Immersion Week for the next generation of freight forwarders:
-                real ports, real operators, real connections.
+                Edition 2 · Monday 17 – Friday 21 May 2027
+                <br />
+                Antwerp, Belgium and Rotterdam, the Netherlands
               </p>
             </div>
 
-            <div className="mt-16 grid grid-cols-3 gap-8">
-              {STATS.map((stat) => (
-                <div key={stat.label}>
+            <div className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
+              {KEY_FACTS.map((fact) => (
+                <div key={fact.value}>
                   <p className="font-display text-stat leading-none text-brand-navy">
-                    {stat.value}
+                    {fact.value}
                   </p>
-                  <p className="mt-3 text-sm text-slate-500">{stat.label}</p>
+                  <p className="mt-3 text-sm text-slate-500">{fact.label}</p>
                 </div>
               ))}
             </div>
@@ -120,6 +308,7 @@ export default function YoungForwardersBenelux() {
                 src="/images/benelux-port-visit.jpg"
                 alt="Freight forwarders touring a container terminal during the Young Forwarders Benelux immersion week"
                 fill
+                priority
                 sizes="(min-width: 1024px) 1152px, 100vw"
                 className="object-cover"
               />
@@ -127,13 +316,36 @@ export default function YoungForwardersBenelux() {
           </div>
         </section>
 
-        {/* Pull quote */}
+        {/* Edition 1 testimonial */}
         <section className="bg-grain bg-brand-navy">
-          <div className="mx-auto max-w-4xl px-6 py-28 text-center lg:px-8">
-            <p className="font-display text-heading leading-tight text-white">
-              &ldquo;You do not just visit the most innovative ports. You become part of an
-              ecosystem that keeps global trade moving.&rdquo;
-            </p>
+          <figure className="mx-auto max-w-4xl px-6 py-28 text-center lg:px-8">
+            <blockquote className="font-display text-banner leading-snug text-white">
+              &ldquo;I had the opportunity to visit a wide range of logistics infrastructures
+              that are normally closed to external visitors, which allowed me to gain valuable
+              insights into the operations and best practices of many industry players.&rdquo;
+            </blockquote>
+            <figcaption className="mt-8 text-base text-white/70">
+              <span className="font-semibold text-white">Maxime Philippot</span>, ConnexAfrica ·
+              Edition 1, June 2026
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* Edition 1 in numbers */}
+        <section className="bg-white">
+          <div className="mx-auto max-w-7xl px-6 pt-24 pb-16 lg:px-8">
+            <h2 className="font-display text-2xl text-brand-navy">Edition 1 in numbers</h2>
+            <p className="mt-3 text-base text-slate-600">June 2026</p>
+            <div className="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-4">
+              {EDITION_1_STATS.map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-display text-stat leading-none text-brand-navy">
+                    <CountUp value={stat.value} />
+                  </p>
+                  <p className="mt-3 text-sm text-slate-500">{stat.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -149,61 +361,204 @@ export default function YoungForwardersBenelux() {
                   key={stop.title}
                   className="overflow-hidden rounded-xl bg-white shadow-card transition-transform duration-200 hover:-translate-y-1 hover:shadow-card-hover"
                 >
-                  <div className="relative aspect-video w-full">
-                    <Image
-                      src={stop.image}
-                      alt={stop.title}
-                      fill
-                      sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover"
+                  {stop.image ? (
+                    <div className="relative aspect-video w-full">
+                      <Image
+                        src={stop.image}
+                        alt={`${stop.title}, ${stop.location}`}
+                        fill
+                        sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <PlaceholderImage
+                      label="Photo to come"
+                      className="aspect-video w-full rounded-none border-0"
                     />
-                  </div>
+                  )}
                   <div className="p-8">
-                    <h3 className="font-display text-xl text-brand-navy">
-                      {stop.title}
-                    </h3>
+                    <h3 className="font-display text-xl text-brand-navy">{stop.title}</h3>
+                    <p className="mt-1 text-sm font-semibold text-slate-500">{stop.location}</p>
                     <p className="mt-3 text-base leading-7 text-slate-600">{stop.description}</p>
                   </div>
                 </div>
               ))}
             </div>
+            <p className="mt-10 text-base text-slate-600">
+              More stops to be announced. Programme subject to change.
+            </p>
           </div>
         </section>
 
-        {/* Benefits */}
+        {/* Why join */}
         <section className="bg-white">
           <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-            <h2 className="font-display text-2xl text-brand-navy">
-              What you&apos;ll walk away with
-            </h2>
-            <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
-              {BENEFITS.map((benefit) => (
-                <div key={benefit} className="flex items-start gap-3">
-                  <CheckIcon />
-                  <p className="text-base leading-7 text-slate-600">{benefit}</p>
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
+              <div className="lg:col-span-2">
+                <h2 className="font-display text-2xl text-brand-navy">Why join?</h2>
+                <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2">
+                  {REASONS.map((reason) => (
+                    <div key={reason.title} className="flex items-start gap-4">
+                      <LineIcon name={reason.icon} className="mt-0.5 h-7 w-7" />
+                      <div>
+                        <h3 className="text-base font-semibold text-brand-navy">{reason.title}</h3>
+                        <p className="mt-2 text-base leading-7 text-slate-600">{reason.text}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              <figure className="bg-grain self-start rounded-xl bg-brand-navy p-8 lg:mt-16">
+                <blockquote className="font-display text-banner leading-snug text-white">
+                  &ldquo;New horizons, great connections and even more knowledge.&rdquo;
+                </blockquote>
+                <figcaption className="mt-6 text-sm text-white/70">
+                  <span className="font-semibold text-white">Tejka Frankovic</span>, Transagent ·
+                  Edition 1, June 2026
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        {/* How the week runs */}
+        <section className="bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+            <h2 className="font-display text-2xl text-brand-navy">How the week runs</h2>
+            <div className="mt-12 rounded-xl bg-white px-8 py-6 shadow-card sm:px-16 sm:py-8">
+              <ol className="divide-y divide-brand-navy/10">
+                {DAYS.map((item) => (
+                  <li
+                    key={item.date}
+                    className="grid grid-cols-1 gap-5 py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1.5fr)] md:items-center md:gap-12 md:py-12"
+                  >
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        {item.weekday}
+                      </p>
+                      <p className="mt-1 font-display text-3xl leading-tight text-brand-navy">
+                        {item.date}
+                      </p>
+                    </div>
+                    <p className="text-lg font-semibold text-brand-navy">{item.place}</p>
+                    <ul className="space-y-2.5">
+                      {item.activities.map((activity) => (
+                        <li
+                          key={activity}
+                          className="flex items-start gap-3 text-base leading-7 text-slate-600"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.7rem] h-1.5 w-1.5 flex-none rounded-full bg-brand-navy"
+                          />
+                          {activity}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="mt-6 text-sm text-slate-500">Programme subject to change.</p>
+          </div>
+        </section>
+
+        {/* What's included & fee */}
+        <section className="bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
+              <div className="lg:col-span-2">
+                <h2 className="font-display text-2xl text-brand-navy">What&apos;s included</h2>
+                <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  {INCLUDED.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <CheckIcon />
+                      <span className="text-base leading-7 text-slate-600">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-8 text-base text-slate-600">
+                  Flights and travel to Antwerp are not included.
+                </p>
+              </div>
+
+              <div className="self-start rounded-xl bg-white p-8 shadow-card">
+                <h2 className="font-display text-2xl text-brand-navy">Fee</h2>
+                <p className="mt-6 font-display text-stat leading-none text-brand-navy">
+                  EUR 1,995
+                </p>
+                <p className="mt-3 text-sm text-slate-500">excl. VAT per participant</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Getting there and back */}
+        <section className="bg-white">
+          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+            <h2 className="font-display text-2xl text-brand-navy">Getting there and back</h2>
+            <div className="mt-10 grid grid-cols-1 gap-12 md:grid-cols-2">
+              <div>
+                <h3 className="font-display text-xl text-brand-navy">
+                  Arrival in Antwerp, Belgium · Monday 17 May
+                </h3>
+                <TravelList items={ARRIVAL} />
+              </div>
+              <div>
+                <h3 className="font-display text-xl text-brand-navy">
+                  Departure from Rotterdam, the Netherlands · Friday 21 May
+                </h3>
+                <p className="mt-3 text-base leading-7 text-slate-600">
+                  The programme ends around 3 pm, so plan onward travel from late afternoon.
+                </p>
+                <TravelList items={DEPARTURE} />
+              </div>
+            </div>
+
+            <div className="mt-12 flex items-start gap-4 rounded-xl bg-white p-8 shadow-card">
+              <LineIcon name="passport" className="mt-0.5 h-7 w-7" />
+              <div>
+                <h3 className="text-base font-semibold text-brand-navy">Visa</h3>
+                <p className="mt-2 max-w-3xl text-base leading-7 text-slate-600">
+                  Belgium and the Netherlands are in the Schengen area. Depending on your
+                  nationality, you may need a Schengen visa. Please check the requirements in
+                  good time before you travel.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Eligibility & CTA */}
         <section className="bg-white">
-          <div className="mx-auto max-w-7xl px-6 pb-24 lg:px-8">
+          <div className="mx-auto max-w-7xl px-6 pt-8 pb-24 lg:px-8">
             <div className="bg-grain rounded-3xl bg-brand-navy px-6 py-20 text-center">
-              <p className="font-display text-banner tracking-tight text-white">
-                Open exclusively to members of the SeaBlue Project Logistics Network,
-                CrossTrades and Flyte.
+              <p className="mx-auto max-w-4xl font-display text-banner tracking-tight text-white">
+                Open exclusively to forwarders aged 22–35 working at member companies of
+                CrossTrades, SeaBlue Project Logistics Network or Flyte (airfreight).
               </p>
               <p className="mx-auto mt-4 max-w-md text-white/70">
-                Freight forwarders aged 22–35 seeking operational mastery, not just theory.
+                Import, export and operations profiles.
               </p>
-              <Link
-                href="mailto:geert@loxygen.world?subject=Young%20Forwarders%20Benelux%3A%20Interest"
+              <a
+                href={REGISTRATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center justify-center rounded-lg bg-white px-7 py-3.5 text-base font-semibold text-brand-navy hover:bg-white/90"
               >
-                Get started
-              </Link>
+                Reserve your place
+              </a>
+              <p className="mt-6 text-white/70">
+                Questions?{" "}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=Young%20Forwarders%20Benelux%202027`}
+                  className="font-semibold text-white underline underline-offset-4 hover:text-white/90"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
             </div>
           </div>
         </section>
