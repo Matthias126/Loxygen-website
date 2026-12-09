@@ -41,7 +41,9 @@ const STOPS = [
     title: "Gosselin Logistics",
     location: "Antwerp, Genk or Wielsbeke, Belgium",
     description: "Inland terminal and container stuffing.",
-    image: null,
+    image: "/images/yfb_gosselin.webp",
+    // The group walks along the bottom edge: crop from the sky, not the feet.
+    imagePosition: "object-bottom",
   },
   {
     title: "NIKE European Logistics Campus",
@@ -66,7 +68,7 @@ const STOPS = [
     location: "Antwerp, Belgium",
     description:
       "The home of PortTech in Antwerp. An innovation hub for AI, industry and robotics; port security and resilience; logistics and supply chain tech; smart port operations; and maritime technology.",
-    image: null,
+    image: "/images/yfb_beacon.webp",
   },
   {
     title: "Maasvlakte 2",
@@ -368,7 +370,7 @@ export default function YoungForwardersBenelux() {
                         alt={`${stop.title}, ${stop.location}`}
                         fill
                         sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover"
+                        className={`object-cover ${stop.imagePosition ?? ""}`}
                       />
                     </div>
                   ) : (
