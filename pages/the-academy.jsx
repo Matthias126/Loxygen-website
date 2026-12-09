@@ -32,9 +32,9 @@ const ALL_PROGRAMMES = [
     title: "Young Forwarders Benelux",
     description:
       "A European Ports Immersion Week for the next generation of Benelux freight forwarders.",
-    image: "/images/benelux-port-visit.jpg",
+    image: "/images/yfb_hero_briefing.webp",
     imageAlt:
-      "Freight forwarders touring a container terminal during the Young Forwarders Benelux immersion week",
+      "Young forwarders in a briefing overlooking the port during the Young Forwarders Benelux immersion week",
   },
   {
     category: "immersive",
