@@ -6,6 +6,7 @@ import { isStaticPageActive } from "@/lib/staticPages";
 import CheckIcon from "@/components/CheckIcon";
 import CountUp from "@/components/CountUp";
 import PlaceholderImage from "@/components/PlaceholderImage";
+import PartnerLogoTiles from "@/components/PartnerLogoTiles";
 
 const TITLE = "Young Forwarders Benelux: European Ports Immersion Week | Loxygen Academy";
 const DESCRIPTION =
@@ -541,7 +542,8 @@ export default function YoungForwardersBenelux() {
                 Open exclusively to forwarders aged 22–35 working at member companies of
                 CrossTrades, SeaBlue Project Logistics Network or Flyte.
               </p>
-              <p className="mx-auto mt-4 max-w-md text-white/70">
+              <PartnerLogoTiles size="sm" className="mt-8" />
+              <p className="mx-auto mt-8 max-w-md text-white/70">
                 Import, export and operations profiles.
               </p>
               <a
