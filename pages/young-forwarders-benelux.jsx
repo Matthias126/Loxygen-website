@@ -9,7 +9,7 @@ import PlaceholderImage from "@/components/PlaceholderImage";
 
 const TITLE = "Young Forwarders Benelux: European Ports Immersion Week | Loxygen Academy";
 const DESCRIPTION =
-  "Port Immersion Week for young forwarders aged 22–35 from CrossTrades, SeaBlue Project Logistics Network and Flyte member companies. Antwerp (Belgium) and Rotterdam (the Netherlands), 17–21 May 2027. Max 20 participants.";
+  "Port Immersion Week in Antwerp and Rotterdam, 17–21 May 2027, for forwarders aged 22–35 from CrossTrades, SeaBlue and Flyte members. Max 20 places.";
 
 const REGISTRATION_URL =
   "https://elemental-bridge-2ed.notion.site/42fee1d5389e8120aec9f3ed5c68b472?pvs=105";
