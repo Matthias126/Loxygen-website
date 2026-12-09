@@ -307,8 +307,8 @@ export default function YoungForwardersBenelux() {
 
             <div className="relative mt-12 aspect-[21/9] w-full overflow-hidden rounded-3xl">
               <Image
-                src="/images/benelux-port-visit.jpg"
-                alt="Freight forwarders touring a container terminal during the Young Forwarders Benelux immersion week"
+                src="/images/yfb_hero_briefing.webp"
+                alt="Young forwarders in a briefing overlooking the port during the Young Forwarders Benelux immersion week"
                 fill
                 priority
                 sizes="(min-width: 1024px) 1152px, 100vw"
