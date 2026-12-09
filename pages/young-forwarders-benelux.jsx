@@ -539,7 +539,7 @@ export default function YoungForwardersBenelux() {
             <div className="bg-grain rounded-3xl bg-brand-navy px-6 py-20 text-center">
               <p className="mx-auto max-w-4xl font-display text-banner tracking-tight text-white">
                 Open exclusively to forwarders aged 22–35 working at member companies of
-                CrossTrades, SeaBlue Project Logistics Network or Flyte (airfreight).
+                CrossTrades, SeaBlue Project Logistics Network or Flyte.
               </p>
               <p className="mx-auto mt-4 max-w-md text-white/70">
                 Import, export and operations profiles.
