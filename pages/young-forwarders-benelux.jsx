@@ -265,12 +265,12 @@ export default function YoungForwardersBenelux() {
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:url" content={`${SITE_URL}/young-forwarders-benelux`} />
-        <meta property="og:image" content={`${SITE_URL}/images/benelux-port-visit.jpg`} />
+        <meta property="og:image" content={`${SITE_URL}/images/yfb_hero_briefing.jpg`} />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />
-        <meta name="twitter:image" content={`${SITE_URL}/images/benelux-port-visit.jpg`} />
+        <meta name="twitter:image" content={`${SITE_URL}/images/yfb_hero_briefing.jpg`} />
 
         <script
           type="application/ld+json"
