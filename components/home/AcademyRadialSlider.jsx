@@ -8,7 +8,7 @@ const CARDS = [
   { title: "The Academy", href: "/the-academy", initials: "TA", image: "/images/hero-port.jpg" },
   { title: "BESS Logistics Training", href: "/bess-logistics-training", initials: "BL", image: "/images/BESS.jpg" },
   { title: "e-Learning", href: "/e-learning", initials: "EL", image: "/images/e-learning.jpg" },
-  { title: "Young Forwarders Benelux", href: "/young-forwarders-benelux", initials: "YF", image: "/images/yfb_hero_briefing.webp" },
+  { title: "Young Forwarders Benelux", href: "/young-forwarders-benelux", initials: "YF", image: "/images/yfb_hero_briefing_hd.webp" },
   { title: "North Africa Learning Trip 2026", href: "/north-africa-learning-trip-2026", initials: "NA", image: "/images/africa_tour2026.png" },
   { title: "Micro Learnings", href: "/micro-learnings", initials: "ML", image: "/images/microlearnings_picture.png" },
   { title: "Breakbulk Training", href: "/breakbulk-training", initials: "BT", image: "/images/breakbulk-cargo.jpg" },

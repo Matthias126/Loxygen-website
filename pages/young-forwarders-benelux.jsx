@@ -266,12 +266,12 @@ export default function YoungForwardersBenelux() {
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:url" content={`${SITE_URL}/young-forwarders-benelux`} />
-        <meta property="og:image" content={`${SITE_URL}/images/yfb_hero_briefing.jpg`} />
+        <meta property="og:image" content={`${SITE_URL}/images/yfb_hero_briefing_hd.jpg`} />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />
-        <meta name="twitter:image" content={`${SITE_URL}/images/yfb_hero_briefing.jpg`} />
+        <meta name="twitter:image" content={`${SITE_URL}/images/yfb_hero_briefing_hd.jpg`} />
 
         <script
           type="application/ld+json"
@@ -308,7 +308,7 @@ export default function YoungForwardersBenelux() {
 
             <div className="relative mt-12 aspect-[21/9] w-full overflow-hidden rounded-3xl">
               <Image
-                src="/images/yfb_hero_briefing.webp"
+                src="/images/yfb_hero_briefing_hd.webp"
                 alt="Young forwarders in a briefing overlooking the port during the Young Forwarders Benelux immersion week"
                 fill
                 priority
