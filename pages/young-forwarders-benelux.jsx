@@ -106,27 +106,29 @@ const DAYS = [
   {
     weekday: "Monday",
     date: "17 May",
-    place: "Antwerp, Belgium",
     activities: ["Arrival in Antwerp", "Afternoon city visit", "Welcome dinner"],
   },
-  {
-    weekday: "Tuesday – Wednesday",
-    date: "18 – 19 May",
-    place: "Antwerp",
-    activities: ["Antwerp programme"],
-  },
+  { weekday: "Tuesday", date: "18 May", activities: ["Antwerp programme"] },
+  { weekday: "Wednesday", date: "19 May", activities: ["Antwerp programme"] },
   {
     weekday: "Thursday",
     date: "20 May",
-    place: "Antwerp → Rotterdam, the Netherlands",
-    activities: ["Antwerp programme in the morning", "By coach to Rotterdam"],
+    activities: ["Antwerp in the morning", "By coach to Rotterdam"],
   },
   {
     weekday: "Friday",
     date: "21 May",
-    place: "Rotterdam",
-    activities: ["Rotterdam programme", "Ends around 3 pm"],
+    note: "Ends around 3 pm",
+    activities: ["Rotterdam programme"],
   },
+];
+
+// Antwerp runs Monday to Thursday morning, Rotterdam Thursday afternoon to
+// Friday. The desktop timeline uses 10 columns (two per day) so the bars can
+// split Thursday in half.
+const CITIES = [
+  { name: "Antwerp", country: "Belgium", beforeDay: "Monday" },
+  { name: "Rotterdam", country: "the Netherlands", beforeDay: "Friday" },
 ];
 
 const INCLUDED = [
@@ -430,38 +432,83 @@ export default function YoungForwardersBenelux() {
         <section className="bg-white">
           <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
             <h2 className="font-display text-2xl text-brand-navy">How the week runs</h2>
-            <div className="mt-12 rounded-xl bg-white px-8 py-6 shadow-card sm:px-16 sm:py-8">
-              <ol className="divide-y divide-brand-navy/10">
+            <div className="mt-12 rounded-xl bg-white px-6 py-8 shadow-card sm:px-10 md:py-12">
+              {/* Desktop: horizontal timeline */}
+              <div className="hidden md:grid md:grid-cols-10">
                 {DAYS.map((item) => (
-                  <li
+                  <div key={item.date} className="col-span-2 px-2 pb-5 text-center">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      {item.weekday}
+                    </p>
+                    <p className="mt-1 font-display text-2xl leading-tight text-brand-navy lg:text-3xl">
+                      {item.date}
+                    </p>
+                  </div>
+                ))}
+
+                <div aria-hidden="true" className="relative col-span-10 mb-5 grid grid-cols-5">
+                  <span className="absolute left-[10%] right-[10%] top-1/2 h-0.5 -translate-y-1/2 bg-brand-navy/15" />
+                  {DAYS.map((item) => (
+                    <span key={item.date} className="relative flex justify-center">
+                      <span className="h-3.5 w-3.5 rounded-full border-[3px] border-white bg-brand-navy ring-2 ring-brand-navy" />
+                    </span>
+                  ))}
+                </div>
+
+                <p className="col-span-7 mr-0.5 flex flex-wrap items-baseline gap-x-1.5 rounded-l-lg bg-brand-navy px-4 py-3 font-semibold text-white">
+                  Antwerp<span className="text-sm font-normal text-white/75">Belgium</span>
+                </p>
+                <p className="col-span-3 flex flex-wrap items-baseline gap-x-1.5 rounded-r-lg bg-brand-navy/10 px-4 py-3 font-semibold text-brand-navy">
+                  Rotterdam
+                  <span className="text-sm font-normal text-brand-navy/70">the Netherlands</span>
+                </p>
+
+                {DAYS.map((item) => (
+                  <ul
                     key={item.date}
-                    className="grid grid-cols-1 gap-5 py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1.5fr)] md:items-center md:gap-12 md:py-12"
+                    className="col-span-2 mt-6 space-y-1.5 px-2 text-center text-sm leading-6 text-slate-600"
                   >
-                    <div>
+                    {item.activities.map((activity) => (
+                      <li key={activity}>{activity}</li>
+                    ))}
+                    {item.note && <li className="font-semibold text-brand-navy">{item.note}</li>}
+                  </ul>
+                ))}
+              </div>
+
+              {/* Mobile: the same timeline, stacked */}
+              <ol className="space-y-6 md:hidden">
+                {DAYS.map((item) => {
+                  const city = CITIES.find((c) => c.beforeDay === item.weekday);
+                  return (
+                    <li key={item.date}>
+                      {city && (
+                        <p
+                          className={`mb-6 flex flex-wrap items-baseline gap-x-1.5 rounded-lg px-4 py-3 font-semibold ${
+                            city.name === "Antwerp"
+                              ? "bg-brand-navy text-white"
+                              : "bg-brand-navy/10 text-brand-navy"
+                          }`}
+                        >
+                          {city.name}
+                          <span className="text-sm font-normal opacity-75">{city.country}</span>
+                        </p>
+                      )}
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {item.weekday}
                       </p>
-                      <p className="mt-1 font-display text-3xl leading-tight text-brand-navy">
+                      <p className="mt-1 font-display text-2xl leading-tight text-brand-navy">
                         {item.date}
                       </p>
-                    </div>
-                    <p className="text-lg font-semibold text-brand-navy">{item.place}</p>
-                    <ul className="space-y-2.5">
-                      {item.activities.map((activity) => (
-                        <li
-                          key={activity}
-                          className="flex items-start gap-3 text-base leading-7 text-slate-600"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-[0.7rem] h-1.5 w-1.5 flex-none rounded-full bg-brand-navy"
-                          />
-                          {activity}
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
+                      <p className="mt-2 text-sm leading-6 text-slate-600">
+                        {item.activities.join(" · ")}
+                        {item.note && (
+                          <span className="font-semibold text-brand-navy"> · {item.note}</span>
+                        )}
+                      </p>
+                    </li>
+                  );
+                })}
               </ol>
             </div>
             <p className="mt-6 text-sm text-slate-500">Programme subject to change.</p>
