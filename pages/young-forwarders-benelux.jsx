@@ -72,6 +72,12 @@ const STOPS = [
     image: "/images/yfb_beacon.webp",
   },
   {
+    title: "Combinant",
+    location: "Port of Antwerp-Bruges, Belgium",
+    description: "Intermodal rail terminal, connecting the port with the hinterland by rail.",
+    image: "/images/yfb_combinant.webp",
+  },
+  {
     title: "Maasvlakte 2",
     location: "Rotterdam, the Netherlands",
     description: "The (semi-)automated container terminals, breakbulk and offshore terminals.",
