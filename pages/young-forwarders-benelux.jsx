@@ -330,8 +330,7 @@ export default function YoungForwardersBenelux() {
               insights into the operations and best practices of many industry players.&rdquo;
             </blockquote>
             <figcaption className="mt-8 text-base text-white/70">
-              <span className="font-semibold text-white">Maxime Philippot</span>, ConnexAfrica ·
-              Edition 1, June 2026
+              <span className="font-semibold text-white">Alumni 2026</span>
             </figcaption>
           </figure>
         </section>
@@ -420,8 +419,7 @@ export default function YoungForwardersBenelux() {
                   &ldquo;New horizons, great connections and even more knowledge.&rdquo;
                 </blockquote>
                 <figcaption className="mt-6 text-sm text-white/70">
-                  <span className="font-semibold text-white">Tejka Frankovic</span>, Transagent ·
-                  Edition 1, June 2026
+                  <span className="font-semibold text-white">Alumni 2026</span>
                 </figcaption>
               </figure>
             </div>
