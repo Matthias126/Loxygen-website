@@ -3,12 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { getCourses } from "@/lib/courses";
 import { isStaticPageActive } from "@/lib/staticPages";
-import { supabaseAdmin } from "@/lib/supabase";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { HELP_FAQ } from "@/lib/structuredData";
-import CourseCard from "@/components/CourseCard";
 import CheckIcon from "@/components/CheckIcon";
 
 const TITLE = "E-learning | Loxygen Academy";
@@ -28,7 +25,7 @@ const ELEARNING_FAQ = HELP_FAQ.filter((item) =>
   )
 );
 
-export default function ELearning({ courses, ownedCourseIds, isSignedIn }) {
+export default function ELearning({ isSignedIn }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -74,9 +71,7 @@ export default function ELearning({ courses, ownedCourseIds, isSignedIn }) {
                 <span className="italic text-brand-accent">on-demand courses.</span>
               </h1>
               <p className="mt-5 text-lg leading-8 text-slate-600">
-                {courses.length > 0
-                  ? `${courses.length} course${courses.length === 1 ? "" : "s"} covering trade compliance, documentation and freight operations, at your own pace.`
-                  : "Trade compliance, documentation and freight operations, at your own pace."}
+                Trade compliance, documentation and freight operations, at your own pace.
               </p>
 
               {!isSignedIn ? (
@@ -120,29 +115,6 @@ export default function ELearning({ courses, ownedCourseIds, isSignedIn }) {
           </div>
         </section>
 
-        {/* Course catalogue */}
-        <section id="catalogue" className="bg-white">
-          <div className="mx-auto max-w-7xl px-6 pb-16 lg:px-8">
-            <h2 className="font-display text-2xl text-brand-navy">Browse courses</h2>
-
-            {courses.length > 0 ? (
-              <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {courses.map((course) => (
-                  <CourseCard
-                    key={course.id}
-                    course={course}
-                    isOwned={ownedCourseIds.includes(course.id)}
-                  />
-                ))}
-              </div>
-            ) : (
-              <p className="mt-10 text-base leading-7 text-slate-600">
-                No e-learning courses are available yet. Check back soon.
-              </p>
-            )}
-          </div>
-        </section>
-
         {/* Closing CTA */}
         <section className="bg-white">
           <div className="mx-auto max-w-7xl px-6 pb-16 lg:px-8">
@@ -151,15 +123,15 @@ export default function ELearning({ courses, ownedCourseIds, isSignedIn }) {
                 Ready to start learning?
               </p>
               <p className="mx-auto mt-4 max-w-md text-white/70">
-                Pick a course above, or sign in to pick up where you left off.
+                Browse all e-learning courses in the Loxygen Academy, or sign in to pick up where you left off.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="#catalogue"
+                <a
+                  href="https://academy.loxygen.world/academy/#e-learning"
                   className="inline-flex items-center justify-center rounded-lg bg-white px-7 py-3.5 text-base font-semibold text-brand-navy hover:bg-white/90"
                 >
                   Browse courses
-                </Link>
+                </a>
                 {isSignedIn ? (
                   <Link
                     href="/account"
@@ -213,16 +185,6 @@ export async function getServerSideProps(context) {
   if (!isActive) return { notFound: true };
 
   const session = await getServerSession(context.req, context.res, authOptions);
-  const courses = await getCourses({ type: "e-learning" });
 
-  let ownedCourseIds = [];
-  if (session?.user?.id) {
-    const { data } = await supabaseAdmin
-      .from("purchases")
-      .select("course_id")
-      .eq("user_id", session.user.id);
-    ownedCourseIds = (data ?? []).map((purchase) => purchase.course_id);
-  }
-
-  return { props: { courses, ownedCourseIds, isSignedIn: Boolean(session) } };
+  return { props: { isSignedIn: Boolean(session) } };
 }
