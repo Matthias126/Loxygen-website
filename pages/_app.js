@@ -15,6 +15,11 @@ import {
   subscribeToConsentChange,
   getServerConsentSnapshot,
 } from "@/lib/cookieConsent";
+import { buildOrganizationJsonLd } from "@/lib/structuredData";
+
+// Site-wide Organization schema (with the LinkedIn sameAs); every other
+// schema block on the site references it by @id.
+const ORGANIZATION_JSON_LD = buildOrganizationJsonLd();
 
 const inter = Inter({
   variable: "--font-inter",
@@ -67,6 +72,11 @@ export default function App({ Component, pageProps: { session, ...pageProps } })
       <div className={`${inter.variable} ${instrumentSerif.variable} font-sans`}>
         <Head>
           <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <script
+            key="organization-jsonld"
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+          />
         </Head>
         <Navbar />
         <Component {...pageProps} />

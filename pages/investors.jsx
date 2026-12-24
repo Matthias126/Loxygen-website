@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, ORGANIZATION_ID } from "@/lib/seo";
 
 const TITLE = "Investors | Loxygen Academy";
 const DESCRIPTION =
@@ -25,7 +25,7 @@ export default function Investors() {
       legalName: "Loxygen BV",
       foundingDate: "2024",
       foundingLocation: "Belgium",
-      sameAs: SITE_URL,
+      "@id": ORGANIZATION_ID,
     },
   };
 

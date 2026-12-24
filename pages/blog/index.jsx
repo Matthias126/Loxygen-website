@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, ORGANIZATION_ID } from "@/lib/seo";
 import { getBlogPosts } from "@/lib/blog";
 import BlogCard from "@/components/BlogCard";
 import CategoryFilter from "@/components/CategoryFilter";
@@ -26,7 +26,7 @@ export default function Blog({ posts }) {
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
-      sameAs: SITE_URL,
+      "@id": ORGANIZATION_ID,
     },
   };
 

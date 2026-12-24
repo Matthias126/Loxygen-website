@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, ORGANIZATION_ID } from "@/lib/seo";
 import ContactForm from "@/components/ContactForm";
 
 const TITLE = "Contact | Loxygen Academy";
@@ -16,7 +16,7 @@ export default function Contact() {
       "@type": "Organization",
       name: SITE_NAME,
       email: "geert@loxygen.world",
-      sameAs: SITE_URL,
+      "@id": ORGANIZATION_ID,
     },
   };
 

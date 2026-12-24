@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, ORGANIZATION_ID } from "@/lib/seo";
 import ShareExpertiseForm from "@/components/ShareExpertiseForm";
 
 const TITLE = "Share Your Expertise | Loxygen Academy";
@@ -15,7 +15,7 @@ export default function ShareYourExpertise() {
     isPartOf: {
       "@type": "Organization",
       name: SITE_NAME,
-      sameAs: SITE_URL,
+      "@id": ORGANIZATION_ID,
     },
   };
 
