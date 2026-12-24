@@ -108,6 +108,11 @@ const nextConfig = {
         destination: "/north-africa-learning-trip-2026",
         statusCode: 301,
       },
+      {
+        source: "/contactform",
+        destination: "/contact",
+        statusCode: 301,
+      },
       // No equivalent on the new site — homepage rather than a 404.
       {
         source: "/tribes-explained",

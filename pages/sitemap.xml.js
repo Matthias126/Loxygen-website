@@ -3,6 +3,7 @@ import path from "path";
 import { SITE_URL } from "@/lib/seo";
 import { getBlogSitemapEntries } from "@/lib/blog";
 import { getCourses } from "@/lib/courses";
+import { getStaticPageVisibility } from "@/lib/staticPages";
 
 const EXCLUDED_PAGES = new Set(["_app", "_document", "404", "sitemap.xml", "llms.txt"]);
 const GATED_PAGES = new Set(["account"]);
@@ -11,13 +12,20 @@ const UTILITY_PAGES = new Set(["login", "signup", "forgot-password", "reset-pass
 
 async function getStaticRoutes() {
   const pagesDir = path.join(process.cwd(), "pages");
+  // Pages switched off in /admin/pages 404, so they don't belong in the
+  // sitemap (pages not managed there count as on).
+  const visibility = await getStaticPageVisibility();
 
   const topLevelRoutes = fs
     .readdirSync(pagesDir)
     .filter((file) => /\.jsx?$/.test(file))
     .map((file) => file.replace(/\.jsx?$/, ""))
     .filter(
-      (name) => !EXCLUDED_PAGES.has(name) && !GATED_PAGES.has(name) && !UTILITY_PAGES.has(name)
+      (name) =>
+        !EXCLUDED_PAGES.has(name) &&
+        !GATED_PAGES.has(name) &&
+        !UTILITY_PAGES.has(name) &&
+        visibility[name] !== false
     )
     .map((name) => ({ loc: name === "index" ? "" : `/${name}` }));
 
