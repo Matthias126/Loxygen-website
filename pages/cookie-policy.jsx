@@ -12,7 +12,7 @@ const COOKIE_ROWS = [
   {
     name: "next-auth.session-token",
     provider: "Loxygen (set by NextAuth, first-party)",
-    purpose: "Keeps you signed in to your account so you can reach purchased e-learning content.",
+    purpose: "Keeps you signed in to your account so you can reach your micro-learnings.",
     duration: "Session / up to 30 days",
     consent: "Strictly necessary — set only if you sign in",
   },
@@ -172,7 +172,7 @@ export default function CookiePolicy() {
                   <p>
                     You can also block or delete cookies through your browser&apos;s own settings.
                     Blocking the strictly necessary session cookie will sign you out and prevent
-                    you from reaching purchased e-learning content.
+                    you from reaching your micro-learnings.
                   </p>
                 </div>
               </div>

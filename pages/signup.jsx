@@ -6,7 +6,7 @@ import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { NETWORK_OPTIONS } from "@/lib/networks";
 
 const TITLE = "Create an Account | Loxygen Academy";
-const DESCRIPTION = "Create a Loxygen Academy account to purchase courses and track your progress.";
+const DESCRIPTION = "Create a Loxygen Academy account to access your micro-learnings.";
 
 const FIELD_CLASS =
   "w-full rounded-lg border border-slate-200 px-4 py-3 text-base text-brand-navy placeholder:text-slate-400 focus:border-brand-navy focus:outline-none focus:ring-1 focus:ring-brand-navy";
@@ -97,7 +97,7 @@ export default function Signup() {
               <span className="italic text-brand-accent">account.</span>
             </h1>
             <p className="mt-5 text-lg leading-8 text-slate-600">
-              Purchase courses and pick up where you left off.
+              Get access to your micro-learnings.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-10 space-y-5">

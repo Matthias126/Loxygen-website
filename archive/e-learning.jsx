@@ -1,3 +1,13 @@
+// ARCHIVED: not part of the live site. Files outside pages/ get no URL, so
+// this can't be visited, crawled or listed in the sitemap.
+//
+// To bring the page back:
+// 1. Move this file to pages/e-learning.jsx.
+// 2. Remove the "/e-learning" redirect in next.config.mjs, and point the old
+//    store fallback above it back to "/e-learning".
+// 3. Point the ELEARNING_URL links back to "/e-learning" (Navbar, Footer,
+//    AcademyRadialSlider, the-academy, account, llmsTxt).
+// 4. Check the e-learning answers in HELP_FAQ (lib/structuredData.js).
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";

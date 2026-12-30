@@ -1,5 +1,8 @@
 import { fileURLToPath } from "node:url";
 
+// Keep in sync with ELEARNING_URL in lib/seo.js.
+const ELEARNING_URL = "https://academy.loxygen.world/academy/#e-learning";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Pin the workspace root to this folder. A stray package-lock.json in the
@@ -57,7 +60,7 @@ const nextConfig = {
       },
       // Old GoDaddy online store, served at both /ols/... and
       // /e-learning/ols/... (products and categories). Anything without a
-      // direct equivalent falls through to /e-learning.
+      // direct equivalent goes to the e-learning platform.
       {
         source: "/:store(e-learning/ols|ols)/products/incoterms-2020",
         destination: "/courses/mastering-incoterms-2020-for-cross-border-delivery-teams",
@@ -95,7 +98,13 @@ const nextConfig = {
       },
       {
         source: "/:store(e-learning/ols|ols)/:path*",
-        destination: "/e-learning",
+        destination: ELEARNING_URL,
+        statusCode: 301,
+      },
+      // The e-learning page was replaced by the separate academy platform.
+      {
+        source: "/e-learning",
+        destination: ELEARNING_URL,
         statusCode: 301,
       },
       {

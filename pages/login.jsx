@@ -6,7 +6,7 @@ import { signIn } from "next-auth/react";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const TITLE = "Sign In | Loxygen Academy";
-const DESCRIPTION = "Sign in to access your Loxygen Academy e-learning courses and account.";
+const DESCRIPTION = "Sign in to access your Loxygen Academy micro-learnings and account.";
 
 const FIELD_CLASS =
   "w-full rounded-lg border border-slate-200 px-4 py-3 text-base text-brand-navy placeholder:text-slate-400 focus:border-brand-navy focus:outline-none focus:ring-1 focus:ring-brand-navy";
@@ -72,7 +72,7 @@ export default function Login() {
               <span className="italic text-brand-accent">in.</span>
             </h1>
             <p className="mt-5 text-lg leading-8 text-slate-600">
-              Access your e-learning courses and account.
+              Access your micro-learnings and account.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-10 space-y-5">

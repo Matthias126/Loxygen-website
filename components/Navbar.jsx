@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
+import { ELEARNING_URL } from "@/lib/seo";
 
 // "The Academy hub" has no slug/row in static_pages and always shows — it's
 // the dropdown's own landing page, so there'd be no way back into it if it
@@ -8,7 +9,7 @@ import { useSession, signOut } from "next-auth/react";
 // show_in_navbar checkbox can hide them without deactivating the page.
 const ACADEMY_LINKS = [
   ["/the-academy", "The Academy hub", null],
-  ["/e-learning", "E-learning", "e-learning"],
+  [ELEARNING_URL, "E-learning", "e-learning"],
   ["/micro-learnings", "Micro-learnings", "micro-learnings"],
   ["/breakbulk-training", "Breakbulk training", "breakbulk-training"],
   ["/bess-logistics-training", "BESS logistics training", "bess-logistics-training"],

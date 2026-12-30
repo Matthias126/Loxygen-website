@@ -3,13 +3,14 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ELEARNING_URL } from "@/lib/seo";
 
 const FOOTER_COLUMNS = [
   {
     heading: "( Academy )",
     links: [
       ["/the-academy", "The Academy hub"],
-      ["/e-learning", "E-learning"],
+      [ELEARNING_URL, "E-learning"],
       ["/micro-learnings", "Micro-learnings"],
       ["/breakbulk-training", "Breakbulk training"],
       ["/bess-logistics-training", "BESS logistics training"],

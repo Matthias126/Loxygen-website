@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, ELEARNING_URL } from "@/lib/seo";
 import { buildAcademyJsonLd, buildUpcomingCoursesJsonLd } from "@/lib/structuredData";
 import { getCourses, getUpcomingCourses } from "@/lib/courses";
 import { COURSE_TYPE_TO_CATEGORY } from "@/lib/courseTypes";
@@ -67,8 +67,9 @@ const ALL_PROGRAMMES = [
   },
   {
     category: "self-paced",
-    href: "/e-learning",
-    format: "E-learning · Sign in required",
+    slug: "e-learning",
+    href: ELEARNING_URL,
+    format: "Self-paced courses",
     title: "E-learning",
     description:
       "On-demand courses covering trade compliance, documentation and freight operations.",
@@ -145,7 +146,7 @@ export default function TheAcademy({ courses, upcomingCourses, pageVisibility })
 
   const catalogueItems = useMemo(() => {
     const staticItems = ALL_PROGRAMMES.filter(
-      (programme) => pageVisibility[programme.href.slice(1)] !== false
+      (programme) => pageVisibility[programme.slug ?? programme.href.slice(1)] !== false
     ).map((programme) => ({ kind: "static", ...programme }));
     const liveItems = courses
       .filter(

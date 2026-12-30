@@ -4,7 +4,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase";
 import { getMicroLearningsAccess, getOwnedLicensesWithSeats } from "@/lib/licenses";
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, ELEARNING_URL } from "@/lib/seo";
 
 const TITLE = "My Account | Loxygen Academy";
 const DESCRIPTION = "Your Loxygen Academy account and purchased courses.";
@@ -50,7 +50,7 @@ export default function Account({ email, purchases, hasMicroLearningsAccess, own
             ) : (
               <p className="mt-6 text-base leading-7 text-slate-600">
                 You haven&apos;t purchased any courses yet. Browse{" "}
-                <Link href="/e-learning" className="font-semibold text-brand-navy hover:underline">
+                <Link href={ELEARNING_URL} className="font-semibold text-brand-navy hover:underline">
                   e-learning courses
                 </Link>
                 .
